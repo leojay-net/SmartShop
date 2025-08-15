@@ -1,0 +1,16 @@
+{
+	"folders": [
+		{
+			"path": "../../../../new_hackathon"
+		},
+		{
+			"path": "../../../chapshop-react-app"
+		},
+		{
+			"path": "../.."
+		}
+	],
+	"settings": {
+		"postman.settings.dotenv-detection-notification-visibility": false
+	}
+}

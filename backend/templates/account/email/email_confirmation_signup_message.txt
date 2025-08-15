@@ -1,0 +1,24 @@
+Hello {{ user.first_name }} {{ user.last_name }}!
+
+Welcome to ChatShop AI - Your AI-Powered Shopping Assistant!
+
+Thank you for joining our community of smart shoppers. To complete your registration and start your AI-powered shopping journey, please verify your email address by clicking the link below:
+
+{{ activate_url }}
+
+What you can do with ChatShop AI:
+• Chat with our AI assistant for personalized product recommendations
+• Smart product search and comparison  
+• Get instant answers about products, pricing, and availability
+• Seamless shopping experience across all devices
+
+This verification link will expire in 24 hours for security reasons.
+
+If you didn't create an account with ChatShop AI, please ignore this email.
+
+Best regards,
+The ChatShop AI Team
+
+---
+© {{ current_year }} ChatShop AI. All rights reserved.
+Making shopping smarter, one conversation at a time.

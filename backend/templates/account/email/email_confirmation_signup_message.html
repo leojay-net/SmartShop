@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>ChatShop AI - Email Verification</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        .email-container {
+            background-color: #ffffff;
+            max-width: 600px;
+            margin: 40px auto;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 600;
+        }
+        .header .subtitle {
+            margin: 8px 0 0 0;
+            font-size: 16px;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px 30px;
+        }
+        .greeting {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+        .message {
+            font-size: 16px;
+            color: #5a6c7d;
+            margin-bottom: 30px;
+        }
+        .cta-button {
+            display: inline-block;
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 16px;
+            text-align: center;
+            transition: transform 0.2s ease;
+        }
+        .cta-button:hover {
+            transform: translateY(-2px);
+        }
+        .alternative-link {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .alternative-link p {
+            margin: 0;
+            font-size: 14px;
+            color: #6c757d;
+        }
+        .alternative-link a {
+            word-break: break-all;
+            color: #667eea;
+            text-decoration: none;
+        }
+        .footer {
+            background-color: #f8f9fa;
+            padding: 20px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+        .footer p {
+            margin: 0;
+            font-size: 14px;
+            color: #6c757d;
+        }
+        .features {
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+        }
+        .features h3 {
+            margin: 0 0 15px 0;
+            color: #2c3e50;
+            font-size: 18px;
+        }
+        .features ul {
+            margin: 0;
+            padding-left: 20px;
+            color: #5a6c7d;
+        }
+        .features li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="email-container">
+        <div class="header">
+            <h1>🛍️ ChatShop AI</h1>
+            <p class="subtitle">Your AI-Powered Shopping Assistant</p>
+        </div>
+        <div class="content">
+            <div class="greeting">
+                Hello <strong>{{ user.first_name }} {{ user.last_name }}</strong>! 👋
+            </div>
+            
+            <div class="message">
+                Welcome to ChatShop AI! We're excited to have you join our community of smart shoppers. 
+                To complete your registration and start your AI-powered shopping journey, please verify your email address.
+            </div>
+
+            <div style="text-align: center; margin: 30px 0;">
+                <a href="{{ activate_url }}" class="cta-button">
+                    ✅ Verify My Email Address
+                </a>
+            </div>
+
+            <div class="features">
+                <h3>What you can do with ChatShop AI:</h3>
+                <ul>
+                    <li>🤖 Chat with our AI assistant for personalized product recommendations</li>
+                    <li>🔍 Smart product search and comparison</li>
+                    <li>💡 Get instant answers about products, pricing, and availability</li>
+                    <li>📱 Seamless shopping experience across all devices</li>
+                </ul>
+            </div>
+
+            <div class="alternative-link">
+                <p><strong>Button not working?</strong></p>
+                <p>Copy and paste this link into your browser:</p>
+                <a href="{{ activate_url }}">{{ activate_url }}</a>
+            </div>
+
+            <div style="margin-top: 30px; font-size: 14px; color: #6c757d;">
+                <p><strong>Note:</strong> This verification link will expire in 24 hours for security reasons.</p>
+                <p>If you didn't create an account with ChatShop AI, please ignore this email.</p>
+            </div>
+        </div>
+        <div class="footer">
+            <p>&copy; {{ current_year }} ChatShop AI. All rights reserved.</p>
+            <p>Making shopping smarter, one conversation at a time.</p>
+        </div>
+    </div>
+</body>
+</html>
