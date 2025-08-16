@@ -242,10 +242,10 @@ export default function CategoriesPage() {
                     className="mt-16 bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 text-center"
                 >
                     <h2 className="text-2xl font-bold text-gray-900 mb-4">
-                        Can't find what you're looking for?
+                        Can&apos;t find what you&apos;re looking for?
                     </h2>
                     <p className="text-gray-600 mb-6 max-w-2xl mx-auto">
-                        Start a conversation with our AI assistant. Describe what you need, and we'll help you find the perfect products across all categories.
+                        Start a conversation with our AI assistant. Describe what you need, and we&apos;ll help you find the perfect products across all categories.
                     </p>
                     <button
                         onClick={() => window.location.href = '/chat'}

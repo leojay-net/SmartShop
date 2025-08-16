@@ -21,7 +21,7 @@ export default function AboutPage() {
                         About <span className="text-blue-600">ChatShop</span>
                     </h1>
                     <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-                        We're revolutionizing the way people shop online through the power of
+                        We&apos;re revolutionizing the way people shop online through the power of
                         conversational AI and intelligent recommendations.
                     </p>
                 </motion.div>
@@ -42,7 +42,7 @@ export default function AboutPage() {
                                     e-commerce experience into an intuitive, personalized journey.
                                 </p>
                                 <p className="text-lg text-gray-600">
-                                    We're committed to making online shopping more accessible, efficient, and
+                                    We&apos;re committed to making online shopping more accessible, efficient, and
                                     enjoyable for everyone, regardless of their technical expertise or shopping experience.
                                 </p>
                             </motion.div>

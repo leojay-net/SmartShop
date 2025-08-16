@@ -347,22 +347,18 @@ def external_featured_products(request):
             featured = []
             searcher = MultiPlatformSearcher()
 
-            # Popular search terms that tend to have good results
+            # Popular search terms that tend to have good results - simplified for speed
             reliable_queries = [
                 "smartphone",
                 "laptop",
                 "headphones",
-                "watch",
                 "shoes",
-                "clothing",
                 "electronics",
-                "books",
-                "home",
             ]
 
             # Try multiple queries until we get enough products
-            for query in reliable_queries:
-                if len(featured) >= 16:  # Stop when we have enough
+            for query in reliable_queries[:3]:  # Limit to 3 queries for faster response
+                if len(featured) >= 8:  # Stop when we have enough - reduced from 16
                     break
 
                 try:
@@ -389,14 +385,14 @@ def external_featured_products(request):
                     print(f"Error generating featured products for {query}: {e}")
                     continue
 
-            # Shuffle to make it more random and limit to 12
+            # Shuffle to make it more random and limit to 8
             import random
 
             random.shuffle(featured)
-            featured = featured[:12]
+            featured = featured[:8]
 
-            # Cache for 30 minutes (shorter than before to get fresh content)
-            cache.set(cache_key, featured, 1800)
+            # Cache for 15 minutes (shorter for fresher content)
+            cache.set(cache_key, featured, 900)
 
         # Serialize results
         serializer = ExternalProductSerializer(
@@ -431,32 +427,25 @@ def external_default_products(request):
             searcher = MultiPlatformSearcher()
             all_products = []
 
-            # Use diverse search terms to get variety
+            # Use diverse search terms to get variety - simplified and faster
             diverse_queries = [
                 "electronics",
                 "fashion",
                 "home",
-                "sports",
-                "books",
-                "beauty",
-                "toys",
-                "automotive",
-                "garden",
-                "kitchen",
             ]
 
             # Collect products from multiple queries
-            for query in diverse_queries[:5]:  # Limit to 5 queries for performance
+            for query in diverse_queries[:3]:  # Limit to 3 queries for faster response
                 try:
                     print(f"Collecting default products for: {query}")
                     products = searcher.search_and_sort_products(
                         query=query, num_pages=1, sort_criteria=[("rating", True)]
                     )
 
-                    # Take best products from each category
+                    # Take best products from each category - reduced for speed
                     quality_products = [
                         p
-                        for p in products[:8]
+                        for p in products[:5]  # Reduced from 8 to 5
                         if p.get("title") and p.get("price") and p.get("url")
                     ]
                     all_products.extend(quality_products)
@@ -469,10 +458,12 @@ def external_default_products(request):
             import random
 
             random.shuffle(all_products)
-            default_products = all_products[:20]  # Show 20 random products
+            default_products = all_products[
+                :12
+            ]  # Show 12 random products instead of 20
 
-            # Cache for 20 minutes
-            cache.set(cache_key, default_products, 1200)
+            # Cache for 10 minutes for faster refresh
+            cache.set(cache_key, default_products, 600)
 
         # Serialize results
         serializer = ExternalProductSerializer(

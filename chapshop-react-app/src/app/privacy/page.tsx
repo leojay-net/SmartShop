@@ -46,7 +46,7 @@ export default function PrivacyPage() {
                         </p>
                         <ul className="list-disc list-inside text-gray-700 space-y-2">
                             <li>Provide personalized product recommendations</li>
-                            <li>Improve our AI assistant's responses</li>
+                            <li>Improve our AI assistant&apos;s responses</li>
                             <li>Process orders and transactions</li>
                             <li>Send important updates about your account</li>
                             <li>Enhance our services and user experience</li>

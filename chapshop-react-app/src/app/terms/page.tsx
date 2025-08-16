@@ -89,7 +89,7 @@ export default function TermsPage() {
                     <section className="mb-8">
                         <h2 className="text-2xl font-semibold text-gray-900 mb-4">Disclaimer</h2>
                         <p className="text-gray-700 mb-4">
-                            The materials on ChatShop AI are provided on an 'as is' basis. ChatShop AI makes no warranties,
+                            The materials on ChatShop AI are provided on an &apos;as is&apos; basis. ChatShop AI makes no warranties,
                             expressed or implied, and hereby disclaims and negates all other warranties including without
                             limitation, implied warranties or conditions of merchantability, fitness for a particular purpose,
                             or non-infringement of intellectual property or other violation of rights.

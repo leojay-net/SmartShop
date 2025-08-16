@@ -9,9 +9,9 @@ from .SearchJumia import JumiaSearchExtractor
 class MultiPlatformSearcher:
     def __init__(self):
         self.extractors = [
-            JumiaSearchExtractor(),  # Put Jumia first since it's working best
-            AmazonSearchExtractor(),
-            AliExpressSearchExtractor(),
+            JumiaSearchExtractor(),  # Only use Jumia for now since Amazon/AliExpress are blocked
+            # AmazonSearchExtractor(),
+            # AliExpressSearchExtractor(),
         ]
 
     def search_and_sort_products(
@@ -52,8 +52,8 @@ class MultiPlatformSearcher:
                     # Continue with other extractors instead of stopping
                     continue
 
-                # Reduced delay - be more gentle but don't wait too long
-                time.sleep(1.5)
+                # Reduced delay - only Jumia now so can be faster
+                time.sleep(0.5)
 
         # Prepare products for sorting (do NOT filter out missing fields)
         # Build a map for quick reverse lookup

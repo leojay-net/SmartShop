@@ -302,7 +302,7 @@ export default function MarketplacePage() {
                                         <div className="flex items-center justify-between">
                                             <div>
                                                 <h3 className="text-lg font-medium text-blue-900">
-                                                    Search Results for "{searchQuery}"
+                                                    Search Results for &quot;{searchQuery}&quot;
                                                 </h3>
                                                 <p className="text-blue-700">
                                                     {totalCount} products found{searchTime > 0 && ` in ${searchTime}s`}

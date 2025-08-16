@@ -385,7 +385,7 @@ export default function CheckoutPage() {
                                     <span className="font-medium">NFT Receipt Included</span>
                                 </div>
                                 <p className="text-blue-700 text-xs mt-1">
-                                    You'll receive an NFT as proof of purchase that can be used for warranty claims and resale verification.
+                                    You&apos;ll receive an NFT as proof of purchase that can be used for warranty claims and resale verification.
                                 </p>
                             </div>
                         )}

@@ -195,7 +195,7 @@ const ExpandableChatInterface: React.FC<ExpandableChatInterfaceProps> = ({
 
                                     {isExpanded && (
                                         <p className="text-gray-600 mb-6 text-lg">
-                                            I'm your AI shopping assistant. Ask me about products, prices, recommendations, or anything shopping-related!
+                                            I&apos;m your AI shopping assistant. Ask me about products, prices, recommendations, or anything shopping-related!
                                         </p>
                                     )}
 

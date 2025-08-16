@@ -68,18 +68,18 @@ function EmailVerificationContent() {
                         </h2>
 
                         <p className="text-gray-600 mb-6">
-                            We've sent a verification link to{' '}
+                            We&apos;ve sent a verification link to{' '}
                             <span className="font-medium text-gray-900">{maskedEmail}</span>
                         </p>
 
                         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
                             <h3 className="text-sm font-medium text-blue-900 mb-2">
-                                What's next?
+                                What&apos;s next?
                             </h3>
                             <ol className="text-sm text-blue-700 space-y-1 list-decimal list-inside">
                                 <li>Check your email inbox (and spam folder)</li>
                                 <li>Click the verification link in the email</li>
-                                <li>You'll be redirected to the marketplace</li>
+                                <li>You&apos;ll be redirected to the marketplace</li>
                             </ol>
                         </div>
 
@@ -120,7 +120,7 @@ function EmailVerificationContent() {
 
                         <div className="mt-8 pt-6 border-t border-gray-200">
                             <p className="text-xs text-gray-500 text-center">
-                                Didn't receive the email? Check your spam folder or contact support if you continue to have issues.
+                                Didn&apos;t receive the email? Check your spam folder or contact support if you continue to have issues.
                             </p>
                         </div>
                     </div>

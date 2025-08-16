@@ -14,35 +14,49 @@ import {
 } from '@heroicons/react/24/outline';
 
 interface OrderDetailsPageProps {
-    params: { id: string };
+    params: Promise<{ id: string }>;
 }
 
 export default function OrderDetailsPage({ params }: OrderDetailsPageProps) {
     const { getOrderById, syncBlockchainOrder, nftReceipts } = useOrderStore();
-    const [order, setOrder] = useState(useOrderStore.getState().getOrderById(params.id));
+    const [order, setOrder] = useState<any>(null);
     const [nftReceipt, setNftReceipt] = useState<any>(null);
+    const [paramId, setParamId] = useState<string>('');
+
+    useEffect(() => {
+        const initPage = async () => {
+            const resolvedParams = await params;
+            setParamId(resolvedParams.id);
+            const foundOrder = getOrderById(resolvedParams.id);
+            setOrder(foundOrder);
+        };
+
+        initPage();
+    }, [params, getOrderById]);
 
     useEffect(() => {
         const syncOrder = async () => {
             if (order?.orderId) {
                 await syncBlockchainOrder(order.id);
-                setOrder(getOrderById(params.id));
+                setOrder(getOrderById(paramId));
             }
         };
 
-        syncOrder();
+        if (order && paramId) {
+            syncOrder();
 
-        // Find NFT receipt for this order
-        const receipt = nftReceipts.find(nft => nft.orderId === order?.orderId);
-        setNftReceipt(receipt);
-    }, [order?.orderId, params.id, syncBlockchainOrder, getOrderById, nftReceipts]);
+            // Find NFT receipt for this order
+            const receipt = nftReceipts.find(nft => nft.orderId === order?.orderId);
+            setNftReceipt(receipt);
+        }
+    }, [order?.orderId, paramId, syncBlockchainOrder, getOrderById, nftReceipts]);
 
     if (!order) {
         return (
             <div className="min-h-screen bg-gray-50 flex items-center justify-center">
                 <div className="text-center">
                     <h2 className="text-2xl font-bold text-gray-900 mb-4">Order not found</h2>
-                    <p className="text-gray-600 mb-6">The order you're looking for doesn't exist</p>
+                    <p className="text-gray-600 mb-6">The order you&apos;re looking for doesn&apos;t exist</p>
                     <button
                         onClick={() => window.location.href = '/chat'}
                         className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors"

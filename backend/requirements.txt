@@ -14,16 +14,14 @@ drf-spectacular==0.27.2
 dj-rest-auth==6.0.0
 django-allauth==0.61.1
 djangorestframework-simplejwt==5.5.0
-google-generativeai==0.7.2
-google-ai-generativelanguage==0.6.6
+google-generativeai
+google-ai-generativelanguage
 google-api-core==2.19.1
 google-api-python-client==2.138.0
 google-auth==2.32.0
-# google-auth-httplib2==0.2.0
-# google-generativeai==0.7.2
-# googleapis-common-protos==1.63.2
-# grpcio==1.65.1
-# grpcio-status==1.62.2
+googleapis-common-protos
+grpcio==1.66.1
+grpcio-status==1.66.1
 gunicorn==22.0.0
 httplib2==0.22.0
 idna==3.7
@@ -35,7 +33,7 @@ lxml==6.0.0
 packaging==24.1
 parsel==1.9.1
 proto-plus==1.24.0
-protobuf==4.25.4
+protobuf==5.28.2
 psycopg2-binary==2.9.10
 pyasn1==0.6.0
 pyasn1_modules==0.4.0
